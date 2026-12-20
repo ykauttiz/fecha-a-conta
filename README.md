@@ -18,6 +18,8 @@ A diferença total é **R$ 2,00**. Para ver um caso que fecha, abra o lote **L01
 
 [![Painel de conferência com os pedidos da loja fictícia](assets/demonstracao.webp)](https://ykauttiz.github.io/fecha-a-conta/)
 
+Em **Caminho do dinheiro**, compare a diferença de cada etapa. O total entre depósito e previsto só aparece quando os dois pares são comparáveis. Se duas diferenças se anularem, o painel ainda sinaliza a compensação.
+
 ## Importar seus arquivos
 
 1. Para usar seus extratos, escolha o CSV de pedidos e/ou o de repasses. Opcionalmente, acrescente um CSV bancário cujos registros tenham identificadores de pedido ou lote correspondentes. Se reunir várias lojas ou plataformas, identifique-as nos arquivos ou nos campos da importação.

@@ -240,6 +240,7 @@ function detail(g) {
     box.append(element("p","Conferência bancária · "+bankSummary+
       (g.bankReason?" · "+g.bankReason:"")));
   }
+  box.append(moneyTrail(g));
   const table=element("table");cells(table.createTHead().insertRow(),["Origem · linha","Data","Pedido / evento","Tipo","Valor","Comissão calculada"],"th");
   const body=table.createTBody();
   for(const e of g.entries)cells(body.insertRow(),[e.file+" · "+e.line,e.date||"—",[e.order,e.event].filter(Boolean).join(" / ")||"—",e.type,Book.money(e.value),e.fee?Book.money(-e.fee):"—"]);
@@ -392,3 +393,30 @@ window.FechaApp={
     return !panel.hidden;
   }
 };
+
+// Use the same comparability rules and integer cents as the reconciliation engine.
+function moneyTrail(group) {
+  const trail = element("section","");
+  trail.className = "money-trail";
+  trail.setAttribute("aria-label","Caminho do dinheiro");
+  trail.append(element("h3","Caminho do dinheiro"));
+  const bank = sources.some(source => source.side === "bank");
+  const steps = [["Previsto",group.expected],["Repasse",group.received,group.difference]];
+  if (bank) steps.push(["Depósito",group.bank,group.bankDifference]);
+  for (const [label,value,diff] of steps) {
+    const item = element("div",label);
+    item.append(element("strong",value === null ? "—" : Book.money(value)));
+    if (diff !== undefined) {
+      const delta = element("small",diff === null ? "Sem comparação" :
+        diff === 0n ? "Confere" : Book.money(diff) + (label === "Repasse" ? " vs. previsto" : " vs. repasse"));
+      item.append(delta);
+    }
+    trail.append(item);
+  }
+  if (bank && group.difference !== null && group.bankDifference !== null) {
+    const total = group.difference + group.bankDifference;
+    const note = total === 0n && group.difference !== 0n ? " · As diferenças entre etapas se compensam." : "";
+    trail.append(element("p","Depósito menos previsto: " + Book.money(total) + note));
+  }
+  return trail;
+}

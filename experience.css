@@ -337,3 +337,17 @@ kbd{
   background:var(--app-soft);border-color:var(--app-border);color:var(--app-ink);
 }
 .bank-status-inline[data-state="pending"]{border-style:dashed}
+
+.money-trail {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.65rem;margin-block:1rem}
+.money-trail>div {border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:14px;padding:1rem;background:color-mix(in srgb,currentColor 4%,transparent)}
+.money-trail strong,.money-trail small {display:block;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.money-trail strong {font-size:1.3rem;margin-block:.3rem}
+.money-trail p {grid-column:1/-1;font-weight:700;margin:0}
+@media(prefers-reduced-motion:no-preference) {
+ .money-trail>div {animation:trail-in .38s ease-out both}
+ .money-trail>div:nth-child(2){animation-delay:70ms}
+ .money-trail>div:nth-child(3){animation-delay:140ms}
+ @keyframes trail-in {from{opacity:0;transform:translateY(8px)}}
+}
+
+.money-trail>h3 {grid-column:1/-1;margin:0;font-size:1rem}
