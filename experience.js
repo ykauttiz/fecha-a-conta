@@ -219,3 +219,46 @@
   syncQuick();
   syncNavigation();
 })();
+
+// Only the two fictional receipts change here. User imports stay in the workspace.
+(() => {
+  const flip = document.getElementById("receipt-flip");
+  const ticket = flip.closest(".receipt");
+  const lines = [...ticket.querySelectorAll("dt,dd")];
+  const total = ticket.querySelector(".net");
+  const bars = ticket.querySelector(".breakdown");
+  const original = {
+    title:ticket.querySelector("strong").textContent,
+    lines:lines.map(node => node.textContent),
+    label:total.firstChild.nodeValue,
+    value:total.querySelector("b").textContent
+  };
+  const alternative = {
+    title:"Do pedido ao banco",
+    lines:["Previsto","R$ 40,00","Repasse","R$ 38,50","Depósito","R$ 38,00"],
+    label:"A menos ",value:"R$ 2,00"
+  };
+  let second = false;
+  let turn;
+  flip.addEventListener("click", () => {
+    second = !second;
+    const data = second ? alternative : original;
+    const id = second ? "0019" : "0017";
+    ticket.querySelector(".ticket-code span").textContent = "FC / " + id;
+    ticket.querySelector("strong").textContent = data.title;
+    ticket.querySelector("small").textContent = "Exemplo · pedido " + id;
+    lines.forEach((node,index) => node.textContent = data.lines[index]);
+    total.firstChild.nodeValue = data.label;
+    total.querySelector("b").textContent = data.value;
+    bars.classList.toggle("deposit-example",second);
+    flip.textContent = "Ver pedido " + (second ? "0017" : "0019") + " ↗";
+    turn?.cancel();
+    if (matchMedia("(prefers-reduced-motion: no-preference)").matches && ticket.animate) {
+      turn = ticket.animate([
+        {transform:"perspective(800px) rotateY(-22deg) translateY(6px)",opacity:.65},
+        {transform:"perspective(800px) rotateY(3deg) translateY(-2px)",offset:.74},
+        {transform:getComputedStyle(ticket).transform}
+      ],{duration:450,easing:"ease-out"});
+    }
+  });
+})();

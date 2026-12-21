@@ -98,6 +98,10 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
         page.keyboard.press("Enter")
         assert page.evaluate("location.hash === document.querySelector('.skip').hash")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator("#receipt-flip").click()
+        expect(page.locator(".receipt .net")).to_contain_text("R$ 2,00")
+        page.locator("#receipt-flip").click()
+        expect(page.locator(".receipt .net")).to_contain_text("R$ 69,80")
         page.locator("#demo").click()
         assert not errors, errors
         expect(page.locator("#metrics")).to_contain_text("R$ 1,50")

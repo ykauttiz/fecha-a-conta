@@ -351,3 +351,40 @@ kbd{
 }
 
 .money-trail>h3 {grid-column:1/-1;margin:0;font-size:1rem}
+
+/* A fita é ilustrativa. Os lançamentos permanecem legíveis durante toda a conferência. */
+.hero .receipt {position:relative;border-radius:8px;padding-bottom:2.2rem;isolation:isolate}
+.ticket-code {display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;color:#315475;font:700 .78rem ui-monospace,monospace;letter-spacing:.1em}
+.ticket-code i {width:38%;height:1.65rem;background:repeating-linear-gradient(90deg,#162d42 0 1px,transparent 1px 3px,#162d42 3px 6px,transparent 6px 9px,#162d42 9px 11px,transparent 11px 12px)}
+.receipt-tape {position:absolute;inset:auto 0 -7px;height:12px;background:linear-gradient(135deg,#edf6ff 6px,transparent 6px) 0 0 / 12px 12px,linear-gradient(225deg,#edf6ff 6px,transparent 6px) 0 0 / 12px 12px}
+.hero .receipt::after {content:"";display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 42%,#51dec633 49%,#24cdb296 50%,transparent 51%);opacity:0}
+.hero .receipt .breakdown {background:#cadae8}
+.hero .receipt .breakdown i:first-child {background:#067c77}
+.hero .receipt .breakdown i:nth-child(2) {background:#36659d}
+.hero .receipt .breakdown i:nth-child(3) {background:#ce8943}
+@media(prefers-reduced-motion:no-preference) {
+ .hero .receipt {animation:print-ticket 1s cubic-bezier(.18,.77,.17,1) both}
+ @keyframes print-ticket {from{opacity:.1;clip-path:inset(0 0 100%);translate:0 -22px}to{clip-path:inset(-80px)}}
+ .hero .receipt::after {animation:line-scan 1.15s .34s both}
+ @keyframes line-scan {0%{opacity:0;transform:translateY(-46%)}20%,77%{opacity:1}100%{opacity:0;transform:translateY(45%)}}
+ .hero .receipt .breakdown {transform-origin:left;animation:reconcile .7s .68s backwards}
+ @keyframes reconcile {from{transform:scaleX(0)}}
+ .hero .receipt .net b {display:inline-block;animation:net-total .44s 1s backwards}
+ @keyframes net-total {from{opacity:.1;translate:0 7px}}
+ .workflow-step[aria-current=step] .workflow-dot {animation:confirm-step .55s ease-out}
+ @keyframes confirm-step {from{box-shadow:0 0 0 0 #56e9d889}to{box-shadow:0 0 0 12px #56e9d800}}
+ .money-trail>div {position:relative;overflow:hidden}
+ .money-trail>div::before {content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--app-accent);transform-origin:left;animation:reconcile .45s ease both}
+ .money-trail>div:nth-child(3)::before{animation-delay:.2s}
+ .money-trail>div:nth-child(4)::before{animation-delay:.4s}
+}
+
+.hero .receipt #receipt-flip {display:block;margin:1rem auto 0;width:100%;min-height:44px;font-size:.85rem;line-height:1.2;color:#133f59;background:#d6eafa;border:1px solid #aacbdc;border-radius:10px}
+.hero .receipt #receipt-flip:hover {background:#bfdef5}
+.hero .receipt #receipt-flip:focus-visible {outline:3px solid #164f75;outline-offset:2px}
+.hero .receipt .breakdown.deposit-example i:nth-child(1) {flex:38}
+.hero .receipt .breakdown.deposit-example i:nth-child(2) {flex:1.5}
+.hero .receipt .breakdown.deposit-example i:nth-child(3) {flex:.5}
+@media(prefers-reduced-motion:no-preference){
+ .hero .receipt .breakdown i {transition:flex-grow .46s ease}
+}
